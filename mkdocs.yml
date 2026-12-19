@@ -8,7 +8,6 @@ site_description: >-
 
 nav:
   - Главная: index.md
-  - Видеоинструкции: https://andrei-karpov.github.io/1c_kkt_54fz/video/
   - Подключение: 
     - Описание: connecting.md
     - Рарус: rarus_connecting.md
@@ -28,6 +27,35 @@ nav:
     - Компоненты: components.md
     - Полезные ссылки: useful_links.md
     - Возможные ошибки: errors.md
+  - Видеоинструкции:
+      - Все видео: video/index.md
+      - "1. Установка и подключение ККТ-ОНЛАЙН 4.19 в УТ 10.3": video/01-connect/index.md
+      - "2. Параметры обработки ККТ-ОНЛАЙН 4.19 в УТ 10.3": video/02-parameters/index.md
+      - "3. Проверка и распределение чеков в ККТ-ОНЛАЙН 4.19": video/03-first-check/index.md
+      - "4. Как проверить заполнение чека на эмуляторе": video/04-emulator/index.md
+      - "5. Форма не открывается или сумма недоступна": video/05-settings/index.md
+      - "6. Два чека из одного документа на 500 ₽": video/06-split/index.md
+      - "7. Шаблон продажи. Текст, скидка и данные карты": video/07-template/index.md
+      - "8. Возврат одной позиции и шаблон с данными продажи": video/08-return/index.md
+      - "9. Лицензия на рабочем месте с интернетом": video/09-license/index.md
+      - "10. Как получить ключ, если у рабочего места нет интернета": video/10-offline-license/index.md
+      - "11. Как обновить обработку в УТ 10.3": video/11-update/index.md
+      - "12. Маркированный товар в чеке. Как связать код со строкой": video/12-marking/index.md
+      - "13. Покупатель, ИНН и происхождение товара в одном чеке": video/13-recipient/index.md
+      - "14. В 1С ошибка. Какие части чека уже сформированы": video/14-errors/index.md
+      - "15. Как добавить команду «Чек ККМ» в отчёт о розничных продажах": video/15-external-print/index.md
+      - "16. ДАЛИОН. Как связать кассу, регистратор и кассовый ордер": video/16-dalion/index.md
+      - "17. УТ 10.2. Как вызвать чек из приходного ордера": video/17-ut102/index.md
+      - "18. Альфа-Авто. Подключение обработки и выбор источника товаров во фронте кассира": video/18-rarus/index.md
+      - "19. УТ 10.3. Когда нужно передавать ссылку на документ": video/19-ut103/index.md
+      - "20. Дополнительный обработчик. Как заполнить товары и оплаты": video/20-handler/index.md
+      - "21. Реквизиты чека. Как подставить почту покупателя и сохранить введённый адрес": video/21-handler-fields/index.md
+      - "22. Запросы. Как взять цену из своего реквизита только для одного вида документа": video/22-handler-query/index.md
+      - "23. НДС 5, 7 и 22 процента. Как ставка попадает из 1С в чек": video/23-vat/index.md
+      - "24. ТС ПИоТ. К какому сервису и к какой кассе обращается обработка": video/24-ts-piot/index.md
+      - "25. Чек коррекции. Пропущенная продажа и ошибка в цене": video/25-correction/index.md
+      - "26. Оплата по СБП и картой. Какая сумма уйдёт на терминал": video/26-sbp/index.md
+      - "27. Перенос настроек на другое рабочее место через файл .s1c": video/27-transfer/index.md
 
 theme: 
   name: material
@@ -36,6 +64,7 @@ theme:
   logo: assets/images/logo.png
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.footer
     - navigation.tabs
     - navigation.tabs.sticky
@@ -75,6 +104,8 @@ extra:
 plugins:
     - search
     - with-pdf:
+        exclude_pages:
+          - '^video/'
         cover: true
         cover_title: 'ККТ ОНЛАЙН 54-ФЗ: Решение для онлайн касс'
         cover_subtitle: 'версия для PDF'
@@ -125,8 +156,10 @@ markdown_extensions:
 
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/video/video.css
 
 extra_javascript:
+  - assets/video/video.js
   - https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 

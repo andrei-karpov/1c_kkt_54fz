@@ -4,11 +4,11 @@
 
 >**Обратите внимание**, что основной функционал обработки представлен также в видео:
 
-[Первое видео](https://www.youtube.com/watch?v=uVJSKu6wHXE) (_устарело_))
+[Установка и подключение](https://andrei-karpov.github.io/1c_kkt_54fz/video/01-connect/)
 
-[Второе видео](https://www.youtube.com/watch?v=T3Qr9CJBb48) (_устарело_)
+[Параметры обработки](https://andrei-karpov.github.io/1c_kkt_54fz/video/02-parameters/)
 
-[Третье видео](https://www.youtube.com/watch?v=ZOXDoqp12sk) (_устарело_))
+[Проверка и распределение чеков](https://andrei-karpov.github.io/1c_kkt_54fz/video/03-first-check/)
 
 ## Особенность пробития авансовых чеков и установки признаков способа расчета ##
 
