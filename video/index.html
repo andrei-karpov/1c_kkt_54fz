@@ -53,7 +53,7 @@ header .inner{padding:12px 0}main{padding-top:18px}.tools{gap:8px;margin-bottom:
 <section id="stage" aria-label="Выбранный выпуск">
  <p id="part"></p><h2 id="title"></h2>
  <div class="modes" id="modes"><button data-mode="video">Видео</button><button data-mode="audio">Озвучка</button></div>
- <video id="video" playsinline controls preload="metadata" hidden></video>
+ <video crossorigin="anonymous" id="video" playsinline controls preload="metadata" hidden></video>
  <audio id="audio" controls preload="metadata" hidden></audio>
  <p id="fault" role="alert" hidden>Не удалось открыть запись. Проверьте доступ к файлу.</p>
  <div class="links"><a id="open">Плеер с главами</a><a id="script">Текст диктора</a><a id="file" download></a></div>
@@ -133,7 +133,7 @@ function chapters(){
  $('lines').replaceChildren(...shown.map(row=>{
   const b=node('button','');
   b.append(node('time',time(row.time)),node('span',terms.length?row.text:row.label));
-  b.onclick=()=>{media.currentTime=row.time;media.play().catch(()=>{$('fault').hidden=false})};
+  b.onclick=()=>{media.currentTime=row.time;media.play().catch(error=>{if(error.name!=='AbortError')$('fault').hidden=false})};
   return b;
  }));
  $('lines').scrollTop=0;selected=-1;sync();
@@ -156,7 +156,7 @@ function select(e,next,found){
  $('file').textContent=mode==='video'?'Открыть MP4':'Скачать аудио';
  $('contents').hidden=!e.rows.length;
  media.onerror=()=>{$('fault').hidden=false};
- media.onloadedmetadata=()=>{if(t)media.currentTime=Math.min(t,media.duration);sync()};
+ media.onloadedmetadata=()=>{$('fault').hidden=true;if(t)media.currentTime=Math.min(t,media.duration);sync()};
  media.ontimeupdate=sync;
  if(mode==='video')media.poster=e.poster||'';
  media.setAttribute('aria-label',e.title);
