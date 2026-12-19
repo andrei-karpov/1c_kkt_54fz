@@ -1,6 +1,7 @@
 ---
 title: Видеоинструкции
 hide:
+  - navigation
   - toc
 ---
 
