@@ -8,6 +8,7 @@ site_description: >-
 
 nav:
   - Главная: index.md
+  - Видеоинструкции: https://andrei-karpov.github.io/1c_kkt_54fz/video/
   - Подключение: 
     - Описание: connecting.md
     - Рарус: rarus_connecting.md
