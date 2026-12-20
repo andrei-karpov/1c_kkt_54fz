@@ -9,6 +9,14 @@ const clean=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'')
 const terms=s=>clean(s).split(/\s+/).filter(Boolean);
 const match=(s,q)=>q.every(w=>clean(s).includes(w));
 const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+const indexes=new Map();
+function searchIndex(url){
+ if(!indexes.has(url))indexes.set(url,fetch(url).then(response=>{
+  if(!response.ok)throw new Error('Video search index unavailable');
+  return response.json();
+ }).catch(error=>{indexes.delete(url);throw error}));
+ return indexes.get(url);
+}
 function requestedTime(){
  const u=new URL(location.href), raw=u.searchParams.get('t')||u.hash.match(/^#t=([\d.]+)/)?.[1];
  const n=Number(raw);return Number.isFinite(n)&&n>=0?n:0;
@@ -93,9 +101,45 @@ function bindCatalogue(root){
  select(entries.find(e=>e.no===no)||entries[0],requestedTime());
  root.addEventListener('kkt:select',event=>{const e=entries.find(x=>x.no===event.detail);if(e&&e!==selected)select(e)});
 }
+function bindPlaylist(root){
+ if(bound.has(root))return;
+ bound.add(root);
+ const search=root.querySelector('[data-kkt-all-search]');
+ const entries=Array.from(root.querySelectorAll('[data-kkt-select]')).map(link=>({
+  link,no:link.dataset.kktSelect,url:link.getAttribute('href'),note:link.querySelector('[data-kkt-match]')
+ }));
+ let sequence=0;
+ function filter(q,index){
+  let count=0;
+  for(const entry of entries){
+   const titleMatch=match(String(entry.no).padStart(2,'0')+' '+entry.link.dataset.kktTitle,q);
+   const hit=!titleMatch&&q.length?(index?.[entry.no]||[]).find(row=>match(row.text+' '+row.label,q)):null;
+   const show=titleMatch||!!hit;
+   entry.link.parentElement.hidden=!show;if(show)count++;
+   entry.note.hidden=!hit;entry.note.textContent=hit?time(hit.time)+' '+hit.label:'';
+   entry.link.setAttribute('href',entry.url+(hit?'?t='+hit.time:''));
+  }
+  root.querySelector('[data-kkt-no-videos]').hidden=!!count;
+ }
+ search.addEventListener('input',async()=>{
+  const current=++sequence,q=terms(search.value);
+  if(!q.length){filter(q,null);return}
+  try{
+   const index=await searchIndex(root.dataset.kktIndex);
+   if(current===sequence&&root.isConnected)filter(q,index);
+  }catch(error){if(current===sequence&&root.isConnected)filter(q,null)}
+ });
+ requestAnimationFrame(()=>{
+  const selected=root.querySelector('[aria-current="page"]');
+  if(selected&&root.isConnected&&matchMedia('(min-width:62.001rem)').matches){
+   root.scrollTop+=selected.getBoundingClientRect().top-root.getBoundingClientRect().top-root.clientHeight/2+selected.clientHeight/2;
+  }
+ });
+}
 function init(){
  for(const video of videos)if(!video.isConnected){video.pause();videos.delete(video)}
  for(const root of document.querySelectorAll('[data-kkt-catalog]'))bindCatalogue(root);
+ for(const root of document.querySelectorAll('[data-kkt-playlist]'))bindPlaylist(root);
  for(const root of document.querySelectorAll('.kkt-video-player'))bindFigure(root,Number(root.dataset.kktStart)||requestedTime());
 }
 window.addEventListener('hashchange',()=>{
