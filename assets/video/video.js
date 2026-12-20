@@ -1,8 +1,9 @@
 /* Video components use the surrounding MkDocs Material theme and navigation. */
 (()=>{
 'use strict';
-if(window.kktVideosLoaded)return;
-window.kktVideosLoaded=true;
+const version=document.currentScript?.src||'kkt-videos-playlist';
+if(window.kktVideosLoaded===version)return;
+window.kktVideosLoaded=version;
 const bound=new WeakSet();
 const videos=new Set();
 const clean=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'');
@@ -123,7 +124,8 @@ function bindPlaylist(root){
  }
  search.addEventListener('input',async()=>{
   const current=++sequence,q=terms(search.value);
-  if(!q.length){filter(q,null);return}
+  filter(q,null);
+  if(!q.length)return;
   try{
    const index=await searchIndex(root.dataset.kktIndex);
    if(current===sequence&&root.isConnected)filter(q,index);
